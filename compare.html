@@ -24,7 +24,33 @@
 <link rel="icon" type="image/svg+xml" href="./favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
-<link rel="stylesheet" href="./style.css"></head><body>
+<link rel="stylesheet" href="./style.css?v=99711668"><style>
+.ac-wrap{position:relative;min-width:0}
+.ac-list{position:absolute;left:0;top:calc(100% + 8px);z-index:60;
+  width:max(100%,min(360px,calc(100vw - 24px)));max-width:calc(100vw - 16px);
+  box-sizing:border-box;max-height:min(52vh,420px);overflow-y:auto;
+  background:#0e1e44;border:1px solid rgba(198,160,74,.28);border-radius:14px;
+  box-shadow:0 10px 30px rgba(0,0,0,.35);text-align:left}
+.ac-list[hidden]{display:none}
+.ac-item{display:flex;flex-wrap:nowrap;align-items:center;gap:9px;width:100%;
+  min-height:50px;-webkit-appearance:none;appearance:none;box-sizing:border-box;
+  padding:10px 14px;overflow:hidden;color:#f5f0e1;background:none;border:0;
+  border-bottom:1px solid rgba(255,255,255,.08);cursor:pointer;
+  font-family:inherit;font-size:1rem;text-align:left}
+.ac-item.active,.ac-item:hover{background:rgba(198,160,74,.14)}
+.ac-item .tag{flex:none;white-space:nowrap}
+.ac-item .s-name{flex:0 1 auto;min-width:0;overflow:hidden;
+  text-overflow:ellipsis;font-weight:700;white-space:nowrap;font-size:.95rem}
+.ac-item .s-name mark{background:none;color:#e8c877}
+.ac-item .s-meta{flex:0 1 auto;min-width:0;overflow:hidden;margin-left:auto;
+  color:#a7b1cb;font-size:.76rem;white-space:nowrap}
+@media(max-width:640px){
+  .ac-item{min-height:52px;padding:11px 12px;gap:7px}
+  .ac-item .s-name{font-size:.9rem}
+  .ac-item .s-meta{display:none}
+  .ac-list{max-height:46vh}
+}
+</style></head><body>
 <header class="topbar"><div class="topbar-in">
 <a class="brand" href="./index.html">
 <span class="emblem">200m</span>
@@ -105,8 +131,8 @@ document.getElementById('cmp').addEventListener('click',run);
 document.getElementById('ha').addEventListener('change',run);
 document.getElementById('hb').addEventListener('change',run);
 </script>
-<script src="names.js"></script>
-<script src="suggest.js"></script>
+<script src="names.js?v=99711668"></script>
+<script src="suggest.js?v=99711668"></script>
 <script>
 ['ha','hb'].forEach(function(id){
   BaneiSuggest.attach(document.getElementById(id),{

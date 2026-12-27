@@ -54,7 +54,7 @@
       els.forEach(function(el,i){
         el.classList.toggle('active',i===active);
         el.setAttribute('aria-selected',i===active?'true':'false');
-        if(i===active)el.scrollIntoView({block:'nearest'});
+        if(i===active&&el.scrollIntoView)el.scrollIntoView({block:'nearest'});
       });
       if(active>=0)input.setAttribute('aria-activedescendant',list.id+'-'+active);
       else input.removeAttribute('aria-activedescendant');
