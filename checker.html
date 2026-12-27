@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>水分・積載チェッカー｜ばんえい競馬データ</title><meta name="description" content="馬場水分と積載増の条件で、過去の勝率・3着内率を全体平均と比べるツール。">
+<meta name="theme-color" content="#0a1630">
+<link rel="canonical" href="https://avansia.github.io/banei200m-data/checker.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="帯広200mデータ室">
+<meta property="og:title" content="水分・積載チェッカー｜ばんえい競馬データ">
+<meta property="og:description" content="馬場水分と積載増の条件で、過去の勝率・3着内率を全体平均と比べるツール。">
+<meta property="og:url" content="https://avansia.github.io/banei200m-data/checker.html">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="水分・積載チェッカー｜ばんえい競馬データ">
+<meta name="twitter:description" content="馬場水分と積載増の条件で、過去の勝率・3着内率を全体平均と比べるツール。">
+<meta property="article:modified_time" content="2026-12-28">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "水分・積載チェッカー｜ばんえい競馬データ", "description": "馬場水分と積載増の条件で、過去の勝率・3着内率を全体平均と比べるツール。", "url": "https://avansia.github.io/banei200m-data/checker.html", "inLanguage": "ja", "dateModified": "2026-12-28"}</script>
+<link rel="stylesheet" href="./style.css"></head><body>
+<header class="topbar"><div class="topbar-in">
+<a class="brand" href="./index.html">
+<span class="emblem">200m</span>
+<span><span class="brand-name">帯広200mデータ室</span><br>
+<span class="brand-sub">BAN'EI DATABASE</span></span></a>
+<nav class="topnav">
+<span class="nav-row">
+<a href="./index.html">トップ</a>
+<a href="./index.html#search">馬・騎手検索</a>
+<a href="./index.html#ranking">ランキング</a>
+<a href="./schedule.html">出走表</a>
+<a href="./tools.html">ツール</a>
+</span>
+</nav>
+<a class="nav-cta" href="https://note.com/super_cosmos482/membership">noteメンバーシップ</a>
+</div></header>
+<main><div class="page-head"><h1>水分・積載チェッカー</h1>
+<p>馬場水分と前走からの積載増を入れると、過去の同じ条件で勝率・3着内率が全体平均と比べてどうだったかを表示します。過去の傾向であり、結果を保証するものではありません。</p></div>
+<div class="card tool-panel">
+<div class="form-row">
+<div class="field"><label for="moist">馬場水分（例：2.3）</label>
+<input type="number" id="moist" step="0.1" min="0" max="9.9" value="2.3"></div>
+<div class="field"><label for="load">積載増 kg（例：20、減なら -20）</label>
+<input type="number" id="load" step="1" value="20"></div>
+<button class="btn" id="check">調べる</button>
+</div>
+<div class="result" id="result"></div>
+<div class="share-slot" id="share-slot" style="display:none" data-title="水分・積載チェッカー｜ばんえい競馬データ" data-text=""></div>
+</div>
+<script>
+const D={"moist": ["1.0以下", "1.1〜1.9", "2.0〜2.9", "3.0以上"], "load": ["-20kg以下", "-19〜-1kg", "増減なし", "+1〜+19kg", "+20〜+39kg", "+40kg以上"], "overall": [44178, 4770, 14294], "cells": {"1-2": [9698, 1070, 3199], "1-3": [6881, 703, 2141], "2-2": [6337, 680, 2078], "0-3": [1836, 179, 573], "2-3": [4877, 523, 1520], "0-2": [3413, 377, 1112], "1-1": [818, 100, 309], "3-2": [1347, 137, 433], "2-4": [827, 57, 225], "2-1": [647, 81, 225], "1-4": [1286, 102, 317], "3-3": [781, 83, 237], "1-0": [1028, 136, 388], "0-4": [447, 44, 146], "0-1": [298, 40, 110], "0-0": [393, 57, 151], "3-4": [154, 16, 45], "2-5": [284, 39, 97], "2-0": [591, 68, 213], "1-5": [431, 48, 142], "3-5": [56, 5, 16], "3-0": [87, 17, 34], "3-1": [135, 14, 50], "0-5": [132, 10, 35]}};
+function band(v,bands){for(let i=0;i<bands.length;i++){}return -1}
+function moistBand(v){return v<=1.0?0:v<=1.9?1:v<=2.9?2:3}
+function loadBand(v){return v<=-20?0:v<=-1?1:v===0?2:v<=19?3:v<=39?4:5}
+function pc(n,d){return d?(100*n/d).toFixed(1)+'%':'-'}
+function diff(n,d,base){if(!d)return '-';const v=100*n/d-base;
+  const cls=v>=0?'diff-pos':'diff-neg';
+  return '<span class="'+cls+'">'+(v>=0?'+':'')+v.toFixed(1)+'pt</span>'}
+function run(){
+  const m=parseFloat(document.getElementById('moist').value);
+  const l=parseInt(document.getElementById('load').value,10);
+  const out=document.getElementById('result');
+  if(isNaN(m)||isNaN(l)){out.innerHTML='<p class="small">数値を入力してください。</p>';return}
+  const mi=moistBand(m),li=loadBand(l);
+  const c=D.cells[mi+'-'+li]||[0,0,0],o=D.overall;
+  const ow=100*o[1]/o[0],op=100*o[2]/o[0];
+  out.innerHTML='<p>条件：水分 <b>'+D.moist[mi]+'</b> ／ 積載増 <b>'+D.load[li]+'</b>'
+    +'（標本 '+c[0].toLocaleString()+'件）</p>'
+    +'<div class="table-wrap"><table style="min-width:420px"><thead><tr>'
+    +'<th></th><th class="num">この条件</th><th class="num">全体平均</th><th class="num">差</th></tr></thead>'
+    +'<tbody><tr><td>勝率</td><td class="num">'+pc(c[1],c[0])+'</td>'
+    +'<td class="num">'+ow.toFixed(1)+'%</td><td class="num">'+diff(c[1],c[0],ow)+'</td></tr>'
+    +'<tr><td>3着内率</td><td class="num">'+pc(c[2],c[0])+'</td>'
+    +'<td class="num">'+op.toFixed(1)+'%</td><td class="num">'+diff(c[2],c[0],op)+'</td></tr>'
+    +'</tbody></table></div>'
+    +'<p class="small">標本が少ない条件では数字がぶれます。クラスや相手関係の影響も含んだ単純集計です。</p>';
+  const q=new URLSearchParams(location.search);
+  q.set('m',m);q.set('l',l);
+  history.replaceState(null,'',location.pathname+'?'+q.toString());
+  const slot=document.getElementById('share-slot');
+  slot.dataset.text='水分'+D.moist[mi]+'・積載増'+D.load[li]
+    +'の条件では、過去の勝率'+pc(c[1],c[0])+'・3着内率'+pc(c[2],c[0])
+    +'（標本'+c[0].toLocaleString()+'件）でした。';
+  slot.style.display='';
+}
+document.getElementById('check').addEventListener('click',run);
+document.getElementById('moist').addEventListener('change',run);
+document.getElementById('load').addEventListener('change',run);
+(function(){
+  const q=new URLSearchParams(location.search);
+  if(q.has('m'))document.getElementById('moist').value=q.get('m');
+  if(q.has('l'))document.getElementById('load').value=q.get('l');
+})();
+run();
+</script>
+
+</main>
+<footer><div class="footer-in">
+<div class="footer-brand">帯広200mデータ室</div>
+<nav class="footer-links">
+<a href="./index.html">トップ</a>
+<a href="./index.html#search">馬・騎手検索</a>
+<a href="./index.html#ranking">ランキング</a>
+<a href="./schedule.html">出走表</a>
+<a href="./tools.html">ツール</a>
+
+</nav>
+<p class="disclaimer">過去成績の集計ページです。予想の的中や利益を保証するものではありません。<br><span class="updated">最終更新：2026-12-28</span></p>
+</div></footer>
+<script>
+(function(){
+  function build(slot){
+    if(slot.dataset.built)return;
+    slot.dataset.built='1';
+    slot.classList.add('share');
+    const label=document.createElement('span');
+    label.className='share-label';label.textContent='共有';
+    slot.appendChild(label);
+    const msg=document.createElement('span');
+    msg.className='share-msg';msg.setAttribute('role','status');
+    function payload(){
+      const url=location.href;
+      let text=slot.dataset.text||document.title;
+      if(!text.includes('#ばんえい競馬'))text+=' #ばんえい競馬';
+      return {title:slot.dataset.title||document.title,text:text,url:url};
+    }
+    function btn(text,cls,fn){
+      const b=document.createElement('button');
+      b.type='button';b.className='share-btn'+(cls?' '+cls:'');
+      b.textContent=text;b.addEventListener('click',fn);
+      slot.appendChild(b);return b;
+    }
+    function open(u){window.open(u,'_blank','noopener,width=600,height=540')}
+    if(navigator.share){
+      btn('共有する','main',async()=>{
+        const p=payload();
+        try{await navigator.share(p)}catch(e){/* キャンセル時は無視 */}
+      });
+    }
+    btn('X','',()=>{const p=payload();
+      open('https://twitter.com/intent/tweet?text='
+        +encodeURIComponent(p.text)+'&url='+encodeURIComponent(p.url))});
+    btn('LINE','',()=>{const p=payload();
+      open('https://social-plugins.line.me/lineit/share?url='
+        +encodeURIComponent(p.url)+'&text='+encodeURIComponent(p.text))});
+    btn('Facebook','',()=>{const p=payload();
+      open('https://www.facebook.com/sharer/sharer.php?u='
+        +encodeURIComponent(p.url))});
+    btn('URLコピー','',async()=>{
+      const url=payload().url;
+      try{await navigator.clipboard.writeText(url)}
+      catch(e){
+        const ta=document.createElement('textarea');
+        ta.value=url;document.body.appendChild(ta);ta.select();
+        document.execCommand('copy');ta.remove();
+      }
+      msg.textContent='コピーしました';
+      setTimeout(()=>{msg.textContent=''},2500);
+    });
+    slot.appendChild(msg);
+  }
+  document.querySelectorAll('.share-slot').forEach(build);
+})();
+</script>
+</body></html>
