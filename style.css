@@ -268,6 +268,13 @@ td.num,th.num{text-align:right}
 .share-msg{color:#8fd6a4;font-size:.84rem;font-weight:700}
 .hero .share{justify-content:center;margin-top:26px}
 
+.related-list{display:flex;flex-wrap:wrap;gap:10px;padding:16px 20px}
+.related-list a{border:1px solid var(--line);border-radius:999px;
+  padding:6px 14px;font-size:.9rem;background:rgba(198,160,74,.06)}
+.related-list a small{color:var(--muted);margin-left:6px}
+.about-body{max-width:760px}
+.about-body h2{margin:34px 0 8px;font-size:1.15rem}
+.about-body p,.about-body li{color:var(--muted)}
 /* ---------- CTA / footer ---------- */
 .cta{margin:44px 0 10px;padding:30px 24px;text-align:center;border-radius:18px;
   border:1px solid var(--gold);
