@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ツール｜ばんえい競馬データ</title><meta name="description" content="水分・積載チェッカー、馬の相性検索、騎手の人気乖離ランキング、過去レース検索。">
+<meta name="theme-color" content="#0a1630">
+<link rel="canonical" href="https://avansia.github.io/banei200m-data/tools.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="帯広200mデータ室">
+<meta property="og:title" content="ツール｜ばんえい競馬データ">
+<meta property="og:description" content="水分・積載チェッカー、馬の相性検索、騎手の人気乖離ランキング、過去レース検索。">
+<meta property="og:url" content="https://avansia.github.io/banei200m-data/tools.html">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="ツール｜ばんえい競馬データ">
+<meta name="twitter:description" content="水分・積載チェッカー、馬の相性検索、騎手の人気乖離ランキング、過去レース検索。">
+<meta property="article:modified_time" content="2026-12-28">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "ツール｜ばんえい競馬データ", "description": "水分・積載チェッカー、馬の相性検索、騎手の人気乖離ランキング、過去レース検索。", "url": "https://avansia.github.io/banei200m-data/tools.html", "inLanguage": "ja", "dateModified": "2026-12-28"}</script>
+<link rel="stylesheet" href="./style.css"></head><body>
+<header class="topbar"><div class="topbar-in">
+<a class="brand" href="./index.html">
+<span class="emblem">200m</span>
+<span><span class="brand-name">帯広200mデータ室</span><br>
+<span class="brand-sub">BAN'EI DATABASE</span></span></a>
+<nav class="topnav">
+<span class="nav-row">
+<a href="./index.html">トップ</a>
+<a href="./index.html#search">馬・騎手検索</a>
+<a href="./index.html#ranking">ランキング</a>
+<a href="./schedule.html">出走表</a>
+<a href="./tools.html">ツール</a>
+</span>
+</nav>
+<a class="nav-cta" href="https://note.com/super_cosmos482/membership">noteメンバーシップ</a>
+</div></header>
+<main><div class="page-head"><h1>ツール</h1>
+<p>過去データベースから作ったツールです。いずれも過去の集計であり、結果を保証するものではありません。</p></div>
+<section><div class="tool-grid">
+<a class="card tool-card" href="checker.html"><h3>水分・積載チェッカー</h3><p>水分と積載増の条件で、過去の勝率・3着内率を全体平均と比べます。</p><span class="go">開く →</span></a><a class="card tool-card" href="affinity.html"><h3>馬の相性検索</h3><p>馬ごとに得意な水分帯と騎手別の成績を調べます。</p><span class="go">開く →</span></a><a class="card tool-card" href="jockey-bias.html"><h3>騎手の人気乖離ランキング</h3><p>人気から期待される3着内率と実際の差を騎手ごとに表示します。</p><span class="go">開く →</span></a><a class="card tool-card" href="compare.html"><h3>馬の比較</h3><p>2頭の勝率・3着内率・水分帯別成績を並べて比べます。</p><span class="go">開く →</span></a><a class="card tool-card" href="races.html"><h3>過去レース検索</h3><p>日付・レース名・クラスから過去レースの結果と払戻を引けます。</p><span class="go">開く →</span></a>
+</div></section>
+
+</main>
+<footer><div class="footer-in">
+<div class="footer-brand">帯広200mデータ室</div>
+<nav class="footer-links">
+<a href="./index.html">トップ</a>
+<a href="./index.html#search">馬・騎手検索</a>
+<a href="./index.html#ranking">ランキング</a>
+<a href="./schedule.html">出走表</a>
+<a href="./tools.html">ツール</a>
+
+</nav>
+<p class="disclaimer">過去成績の集計ページです。予想の的中や利益を保証するものではありません。<br><span class="updated">最終更新：2026-12-28</span></p>
+</div></footer>
+<script>
+(function(){
+  function build(slot){
+    if(slot.dataset.built)return;
+    slot.dataset.built='1';
+    slot.classList.add('share');
+    const label=document.createElement('span');
+    label.className='share-label';label.textContent='共有';
+    slot.appendChild(label);
+    const msg=document.createElement('span');
+    msg.className='share-msg';msg.setAttribute('role','status');
+    function payload(){
+      const url=location.href;
+      let text=slot.dataset.text||document.title;
+      if(!text.includes('#ばんえい競馬'))text+=' #ばんえい競馬';
+      return {title:slot.dataset.title||document.title,text:text,url:url};
+    }
+    function btn(text,cls,fn){
+      const b=document.createElement('button');
+      b.type='button';b.className='share-btn'+(cls?' '+cls:'');
+      b.textContent=text;b.addEventListener('click',fn);
+      slot.appendChild(b);return b;
+    }
+    function open(u){window.open(u,'_blank','noopener,width=600,height=540')}
+    if(navigator.share){
+      btn('共有する','main',async()=>{
+        const p=payload();
+        try{await navigator.share(p)}catch(e){/* キャンセル時は無視 */}
+      });
+    }
+    btn('X','',()=>{const p=payload();
+      open('https://twitter.com/intent/tweet?text='
+        +encodeURIComponent(p.text)+'&url='+encodeURIComponent(p.url))});
+    btn('LINE','',()=>{const p=payload();
+      open('https://social-plugins.line.me/lineit/share?url='
+        +encodeURIComponent(p.url)+'&text='+encodeURIComponent(p.text))});
+    btn('Facebook','',()=>{const p=payload();
+      open('https://www.facebook.com/sharer/sharer.php?u='
+        +encodeURIComponent(p.url))});
+    btn('URLコピー','',async()=>{
+      const url=payload().url;
+      try{await navigator.clipboard.writeText(url)}
+      catch(e){
+        const ta=document.createElement('textarea');
+        ta.value=url;document.body.appendChild(ta);ta.select();
+        document.execCommand('copy');ta.remove();
+      }
+      msg.textContent='コピーしました';
+      setTimeout(()=>{msg.textContent=''},2500);
+    });
+    slot.appendChild(msg);
+  }
+  document.querySelectorAll('.share-slot').forEach(build);
+})();
+</script>
+</body></html>

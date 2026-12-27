@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://avansia.github.io/banei200m-data/sitemap.xml
