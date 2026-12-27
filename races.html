@@ -42,13 +42,13 @@
 <a class="nav-cta" href="https://note.com/super_cosmos482/membership?utm_source=banei200m-data&utm_medium=site&utm_campaign=header">noteメンバーシップ</a>
 </div></header>
 <main><div class="page-head"><h1>過去レース検索</h1>
-<p>年を選んで、日付・レース名・クラスで検索できます。着順・人気・払戻を表示します。</p></div>
+<p>年を選んで、日付・レース名・クラス・馬名・騎手名で検索できます。着順・人気・払戻を表示します。</p></div>
 <div class="card tool-panel">
 <div class="form-row">
 <div class="field" style="flex:0 1 160px"><label for="year">年</label>
 <select id="year"><option value="2024">2024年</option><option value="2025">2025年</option><option value="2026" selected>2026年</option></select></div>
-<div class="field"><label for="kw">日付・レース名・クラス</label>
-<input type="search" id="kw" placeholder="例：2026-12-21、ノエル、A1" autocomplete="off"></div>
+<div class="field"><label for="kw">日付・レース名・クラス・馬名・騎手名</label>
+<input type="text" id="kw" placeholder="例：2026-12-21、ノエル、A1、馬名" autocomplete="off" enterkeyhint="search"></div>
 </div>
 <p class="small" id="count"></p>
 <div class="result" id="result"></div>
@@ -62,7 +62,12 @@ function badge(f){const c=f===1?'win':f<=3?'place':'';
   return '<span class="badge '+c+'">'+f+'着</span>'}
 function render(){
   const v=kw.value.trim();
-  const hit=DATA.filter(r=>!v||r.d.includes(v)||r.name.includes(v)||r.cls.includes(v));
+  const norm=window.BaneiSuggest?BaneiSuggest.normalize:(x=>x);
+  const nv=norm(v);
+  const hit=DATA.filter(r=>!v||r.d.includes(v)
+    ||norm(r.name).includes(nv)
+    ||norm(r.cls).includes(nv)
+    ||r.e.some(e=>norm(e[2]).includes(nv)||norm(e[3]).includes(nv)));
   cnt.textContent=hit.length.toLocaleString()+'レース該当'+(hit.length>50?'（先頭50件を表示）':'');
   out.innerHTML=hit.slice(0,50).map(r=>{
     const rows=r.e.map(e=>'<tr><td>'+badge(e[0])+'</td><td class="num">'+e[1]+'番</td>'
@@ -90,6 +95,15 @@ function load(){
 }
 kw.addEventListener('input',render);
 year.addEventListener('change',load);
+</script>
+<script src="names.js"></script>
+<script src="suggest.js"></script>
+<script>
+BaneiSuggest.attach(kw,{
+  items:BANEI_NAMES.horses.concat(BANEI_NAMES.jockeys),
+  onSelect:render,
+  onClear:render
+});
 load();
 </script>
 
