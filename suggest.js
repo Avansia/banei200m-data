@@ -97,6 +97,20 @@
         list.appendChild(b);
       });
       list.hidden=false;
+      // 横1行に収まらない補足は出さない（馬名を潰さない）
+      list.querySelectorAll('.ac-item').forEach(function(el){
+        var meta=el.querySelector('.s-meta');
+        if(meta&&el.scrollWidth>el.clientWidth+1)meta.style.display='none';
+        if(el.scrollWidth>el.clientWidth+1)el.classList.add('compact');
+      });
+      // 入力欄より広くした分が画面右にはみ出したら左へ寄せる
+      list.style.transform='';
+      var r=list.getBoundingClientRect();
+      var dx=r.right-(window.innerWidth-8);
+      if(dx>0){
+        dx=Math.min(dx,Math.max(0,r.left-8));
+        if(dx>0)list.style.transform='translateX(-'+dx+'px)';
+      }
       input.setAttribute('aria-expanded','true');
       paint();
     }
