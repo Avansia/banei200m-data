@@ -21,12 +21,12 @@
 <meta name="twitter:image" content="https://avansia.github.io/banei200m-data/ogp.png">
 <meta name="twitter:title" content="帯広ばんえい競馬データベース｜馬・騎手の成績検索">
 <meta name="twitter:description" content="帯広競馬場のばんえい競馬データベース。馬1,394頭・騎手39人の出走数・勝率・3着内率・直近成績を馬名・騎手名で検索できます。水分・積載チェッカーや過去レース検索も。">
-<meta property="article:modified_time" content="2026-12-28">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "帯広ばんえい競馬データベース｜馬・騎手の成績検索", "description": "帯広競馬場のばんえい競馬データベース。馬1,394頭・騎手39人の出走数・勝率・3着内率・直近成績を馬名・騎手名で検索できます。水分・積載チェッカーや過去レース検索も。", "url": "https://avansia.github.io/banei200m-data/", "inLanguage": "ja", "dateModified": "2026-12-28", "publisher": {"@type": "Organization", "name": "帯広200mデータ室"}}</script>
+<meta property="article:modified_time" content="2026-12-29">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "帯広ばんえい競馬データベース｜馬・騎手の成績検索", "description": "帯広競馬場のばんえい競馬データベース。馬1,394頭・騎手39人の出走数・勝率・3着内率・直近成績を馬名・騎手名で検索できます。水分・積載チェッカーや過去レース検索も。", "url": "https://avansia.github.io/banei200m-data/", "inLanguage": "ja", "dateModified": "2026-12-29", "publisher": {"@type": "Organization", "name": "帯広200mデータ室"}}</script>
 <link rel="icon" type="image/svg+xml" href="./favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
-<link rel="stylesheet" href="./style.css?v=d1ca5b83"><style>
+<link rel="stylesheet" href="./style.css?v=14c764e9"><style>
 .ac-wrap{position:relative;min-width:0}
 .ac-list{position:absolute;left:0;top:calc(100% + 8px);z-index:60;
   width:max(100%,min(360px,calc(100vw - 24px)));max-width:calc(100vw - 16px);
@@ -67,7 +67,6 @@
 <a href="./tools.html">ツール</a>
 </span>
 </nav>
-<a class="nav-cta" href="https://note.com/super_cosmos482/membership?utm_source=banei200m-data&utm_medium=site&utm_campaign=header">noteメンバーシップ</a>
 </div></header>
 <main><div class="hero">
 <p class="kicker">OBIHIRO BAN'EI DATABASE</p>
@@ -92,15 +91,31 @@
 <div class="share-slot" data-title="帯広ばんえい競馬データベース｜馬・騎手の成績検索" data-text="帯広ばんえい競馬のデータベース：4,788レース・馬1,394頭・騎手39人の成績を検索できます。"></div>
 </div>
 <section id="favorites">
-<div class="sec-head"><h2>お気に入り馬</h2><span class="rule"></span>
+<div class="sec-head"><h2>最近見た馬・騎手とお気に入り</h2><span class="rule"></span>
 <span class="note">このブラウザに保存</span></div>
-<div class="card"><ul class="fav-list" id="fav-list"></ul>
+<div class="grid2">
+<div class="card"><div class="card-head"><h3>最近見た馬・騎手</h3><span>直近10件</span></div>
+<ul class="recent-list" id="recent-list"></ul>
+<p class="small" id="recent-empty" style="padding:16px 20px;margin:0">
+まだ履歴がありません。馬・騎手の成績ページを開くと、ここからすぐ戻れます。</p>
+<div class="list-foot" id="recent-foot" hidden>
+<button type="button" class="text-btn" id="recent-clear">履歴を消す</button></div></div>
+<div class="card"><div class="card-head"><h3>お気に入り馬</h3><span>登録した馬</span></div>
+<ul class="fav-list" id="fav-list"></ul>
 <p class="small" id="fav-empty" style="padding:16px 20px;margin:0">
 まだ登録がありません。馬の成績ページで「お気に入りに登録」を押すと、ここに表示されます。</p></div>
-</section>
+</div></section>
 <section id="ranking">
 <div class="sec-head"><h2>勝利数ランキング</h2><span class="rule"></span>
-<span class="note">収録全期間</span></div>
+<span class="note">条件を切り替えられます</span></div>
+<div class="tabs" role="tablist" aria-label="ランキングの条件">
+<button type="button" class="tab-btn" role="tab" data-tab="all" aria-selected="true">通算</button>
+<button type="button" class="tab-btn" role="tab" data-tab="recent" aria-selected="false">直近12か月</button>
+<button type="button" class="tab-btn" role="tab" data-tab="class" aria-selected="false">クラス別</button>
+</div>
+<div class="tab-panel" id="rank-panel-all" role="tabpanel"
+>
+<p class="small" style="margin:0 2px 10px">収録全期間の勝利数です。</p>
 <div class="grid2">
 <div class="card"><div class="card-head"><h3>馬の勝利数</h3><span>上位10頭</span></div>
 <ol class="rank"><li><a href="horse/h1269.html"><span class="rank-no"></span><span class="rank-name">メムロボブサップ</span><span class="rank-bar"><i style="width:100%"></i></span><span class="rank-val"><b>24勝</b><span>26出走・勝率92.3%</span></span></a></li><li><a href="horse/h0698.html"><span class="rank-no"></span><span class="rank-name">ゼン</span><span class="rank-bar"><i style="width:75%"></i></span><span class="rank-val"><b>18勝</b><span>67出走・勝率26.9%</span></span></a></li><li><a href="horse/h0852.html"><span class="rank-no"></span><span class="rank-name">トワイチロ</span><span class="rank-bar"><i style="width:75%"></i></span><span class="rank-val"><b>18勝</b><span>36出走・勝率50.0%</span></span></a></li><li><a href="horse/h1360.html"><span class="rank-no"></span><span class="rank-name">レイリーキング</span><span class="rank-bar"><i style="width:75%"></i></span><span class="rank-val"><b>18勝</b><span>68出走・勝率26.5%</span></span></a></li><li><a href="horse/h0310.html"><span class="rank-no"></span><span class="rank-name">キングフェスタ</span><span class="rank-bar"><i style="width:67%"></i></span><span class="rank-val"><b>16勝</b><span>43出走・勝率37.2%</span></span></a></li><li><a href="horse/h0553.html"><span class="rank-no"></span><span class="rank-name">ジェイエクスプレス</span><span class="rank-bar"><i style="width:67%"></i></span><span class="rank-val"><b>16勝</b><span>64出走・勝率25.0%</span></span></a></li><li><a href="horse/h0604.html"><span class="rank-no"></span><span class="rank-name">ジェイホースサン</span><span class="rank-bar"><i style="width:67%"></i></span><span class="rank-val"><b>16勝</b><span>61出走・勝率26.2%</span></span></a></li><li><a href="horse/h0644.html"><span class="rank-no"></span><span class="rank-name">スターイチバン</span><span class="rank-bar"><i style="width:67%"></i></span><span class="rank-val"><b>16勝</b><span>36出走・勝率44.4%</span></span></a></li><li><a href="horse/h0783.html"><span class="rank-no"></span><span class="rank-name">ツガルノヒロイモノ</span><span class="rank-bar"><i style="width:67%"></i></span><span class="rank-val"><b>16勝</b><span>53出走・勝率30.2%</span></span></a></li><li><a href="horse/h0231.html"><span class="rank-no"></span><span class="rank-name">カワノブレーザー</span><span class="rank-bar"><i style="width:62%"></i></span><span class="rank-val"><b>15勝</b><span>61出走・勝率24.6%</span></span></a></li></ol>
@@ -108,7 +123,58 @@
 <div class="card"><div class="card-head"><h3>騎手の勝利数</h3><span>上位10人</span></div>
 <ol class="rank"><li><a href="jockey/j036.html"><span class="rank-no"></span><span class="rank-name">鈴木恵騎手</span><span class="rank-bar"><i style="width:100%"></i></span><span class="rank-val"><b>477勝</b><span>2872騎乗・勝率16.6%</span></span></a></li><li><a href="jockey/j032.html"><span class="rank-no"></span><span class="rank-name">西将太騎手</span><span class="rank-bar"><i style="width:81%"></i></span><span class="rank-val"><b>388勝</b><span>2991騎乗・勝率13.0%</span></span></a></li><li><a href="jockey/j003.html"><span class="rank-no"></span><span class="rank-name">☆今井千騎手</span><span class="rank-bar"><i style="width:77%"></i></span><span class="rank-val"><b>368勝</b><span>2645騎乗・勝率13.9%</span></span></a></li><li><a href="jockey/j035.html"><span class="rank-no"></span><span class="rank-name">金田利騎手</span><span class="rank-bar"><i style="width:72%"></i></span><span class="rank-val"><b>345勝</b><span>2932騎乗・勝率11.8%</span></span></a></li><li><a href="jockey/j033.html"><span class="rank-no"></span><span class="rank-name">西謙一騎手</span><span class="rank-bar"><i style="width:71%"></i></span><span class="rank-val"><b>340勝</b><span>2907騎乗・勝率11.7%</span></span></a></li><li><a href="jockey/j021.html"><span class="rank-no"></span><span class="rank-name">島津新騎手</span><span class="rank-bar"><i style="width:70%"></i></span><span class="rank-val"><b>334勝</b><span>2838騎乗・勝率11.8%</span></span></a></li><li><a href="jockey/j025.html"><span class="rank-no"></span><span class="rank-name">渡来心騎手</span><span class="rank-bar"><i style="width:61%"></i></span><span class="rank-val"><b>291勝</b><span>2410騎乗・勝率12.1%</span></span></a></li><li><a href="jockey/j034.html"><span class="rank-no"></span><span class="rank-name">赤塚健騎手</span><span class="rank-bar"><i style="width:56%"></i></span><span class="rank-val"><b>267勝</b><span>2799騎乗・勝率9.5%</span></span></a></li><li><a href="jockey/j037.html"><span class="rank-no"></span><span class="rank-name">長澤幸騎手</span><span class="rank-bar"><i style="width:55%"></i></span><span class="rank-val"><b>262勝</b><span>2772騎乗・勝率9.5%</span></span></a></li><li><a href="jockey/j029.html"><span class="rank-no"></span><span class="rank-name">菊池一騎手</span><span class="rank-bar"><i style="width:52%"></i></span><span class="rank-val"><b>246勝</b><span>2107騎乗・勝率11.7%</span></span></a></li></ol>
 <p class="rank-more"><a href="guide-records.html">騎手の勝利数・勝率ランキングをもっと見る →</a></p></div>
-</div></section>
+</div></div><div class="tab-panel" id="rank-panel-recent" role="tabpanel"
+ hidden>
+<p class="small" style="margin:0 2px 10px">直近12か月（2026-12-28まで）の勝利数です。</p>
+<div class="grid2">
+<div class="card"><div class="card-head"><h3>馬の勝利数</h3><span>上位10頭</span></div>
+<ol class="rank"><li><a href="horse/h1269.html"><span class="rank-no"></span><span class="rank-name">メムロボブサップ</span><span class="rank-bar"><i style="width:100%"></i></span><span class="rank-val"><b>11勝</b><span>12出走・勝率91.7%</span></span></a></li><li><a href="horse/h0231.html"><span class="rank-no"></span><span class="rank-name">カワノブレーザー</span><span class="rank-bar"><i style="width:91%"></i></span><span class="rank-val"><b>10勝</b><span>23出走・勝率43.5%</span></span></a></li><li><a href="horse/h0647.html"><span class="rank-no"></span><span class="rank-name">スタージャガー</span><span class="rank-bar"><i style="width:82%"></i></span><span class="rank-val"><b>9勝</b><span>12出走・勝率75.0%</span></span></a></li><li><a href="horse/h0609.html"><span class="rank-no"></span><span class="rank-name">ジェイマキシマム</span><span class="rank-bar"><i style="width:82%"></i></span><span class="rank-val"><b>9勝</b><span>28出走・勝率32.1%</span></span></a></li><li><a href="horse/h0783.html"><span class="rank-no"></span><span class="rank-name">ツガルノヒロイモノ</span><span class="rank-bar"><i style="width:73%"></i></span><span class="rank-val"><b>8勝</b><span>24出走・勝率33.3%</span></span></a></li><li><a href="horse/h1039.html"><span class="rank-no"></span><span class="rank-name">プリンセスミミ</span><span class="rank-bar"><i style="width:64%"></i></span><span class="rank-val"><b>7勝</b><span>21出走・勝率33.3%</span></span></a></li><li><a href="horse/h0289.html"><span class="rank-no"></span><span class="rank-name">キョウエイジェット</span><span class="rank-bar"><i style="width:64%"></i></span><span class="rank-val"><b>7勝</b><span>22出走・勝率31.8%</span></span></a></li><li><a href="horse/h0605.html"><span class="rank-no"></span><span class="rank-name">ジェイホースワン</span><span class="rank-bar"><i style="width:64%"></i></span><span class="rank-val"><b>7勝</b><span>22出走・勝率31.8%</span></span></a></li><li><a href="horse/h0393.html"><span class="rank-no"></span><span class="rank-name">コウシュハテンセイ</span><span class="rank-bar"><i style="width:64%"></i></span><span class="rank-val"><b>7勝</b><span>23出走・勝率30.4%</span></span></a></li><li><a href="horse/h0698.html"><span class="rank-no"></span><span class="rank-name">ゼン</span><span class="rank-bar"><i style="width:64%"></i></span><span class="rank-val"><b>7勝</b><span>24出走・勝率29.2%</span></span></a></li></ol>
+<p class="rank-more"><a href="guide-records.html">馬の勝利数・勝率ランキングをもっと見る →</a></p></div>
+<div class="card"><div class="card-head"><h3>騎手の勝利数</h3><span>上位10人</span></div>
+<ol class="rank"><li><a href="jockey/j036.html"><span class="rank-no"></span><span class="rank-name">鈴木恵騎手</span><span class="rank-bar"><i style="width:100%"></i></span><span class="rank-val"><b>176勝</b><span>1049騎乗・勝率16.8%</span></span></a></li><li><a href="jockey/j003.html"><span class="rank-no"></span><span class="rank-name">☆今井千騎手</span><span class="rank-bar"><i style="width:84%"></i></span><span class="rank-val"><b>148勝</b><span>1036騎乗・勝率14.3%</span></span></a></li><li><a href="jockey/j021.html"><span class="rank-no"></span><span class="rank-name">島津新騎手</span><span class="rank-bar"><i style="width:78%"></i></span><span class="rank-val"><b>138勝</b><span>1071騎乗・勝率12.9%</span></span></a></li><li><a href="jockey/j035.html"><span class="rank-no"></span><span class="rank-name">金田利騎手</span><span class="rank-bar"><i style="width:73%"></i></span><span class="rank-val"><b>129勝</b><span>1097騎乗・勝率11.8%</span></span></a></li><li><a href="jockey/j033.html"><span class="rank-no"></span><span class="rank-name">西謙一騎手</span><span class="rank-bar"><i style="width:73%"></i></span><span class="rank-val"><b>128勝</b><span>1102騎乗・勝率11.6%</span></span></a></li><li><a href="jockey/j032.html"><span class="rank-no"></span><span class="rank-name">西将太騎手</span><span class="rank-bar"><i style="width:72%"></i></span><span class="rank-val"><b>127勝</b><span>1117騎乗・勝率11.4%</span></span></a></li><li><a href="jockey/j037.html"><span class="rank-no"></span><span class="rank-name">長澤幸騎手</span><span class="rank-bar"><i style="width:61%"></i></span><span class="rank-val"><b>108勝</b><span>1010騎乗・勝率10.7%</span></span></a></li><li><a href="jockey/j025.html"><span class="rank-no"></span><span class="rank-name">渡来心騎手</span><span class="rank-bar"><i style="width:53%"></i></span><span class="rank-val"><b>93勝</b><span>808騎乗・勝率11.5%</span></span></a></li><li><a href="jockey/j029.html"><span class="rank-no"></span><span class="rank-name">菊池一騎手</span><span class="rank-bar"><i style="width:52%"></i></span><span class="rank-val"><b>91勝</b><span>817騎乗・勝率11.1%</span></span></a></li><li><a href="jockey/j034.html"><span class="rank-no"></span><span class="rank-name">赤塚健騎手</span><span class="rank-bar"><i style="width:49%"></i></span><span class="rank-val"><b>87勝</b><span>1004騎乗・勝率8.7%</span></span></a></li></ol>
+<p class="rank-more"><a href="guide-records.html">騎手の勝利数・勝率ランキングをもっと見る →</a></p></div>
+</div></div><div class="tab-panel" id="rank-panel-class" role="tabpanel" hidden><div class="subtabs" role="tablist" aria-label="クラス"><button type="button" class="subtab-btn" role="tab" data-sub="a" aria-selected="true">Aクラス</button><button type="button" class="subtab-btn" role="tab" data-sub="b" aria-selected="false">Bクラス</button><button type="button" class="subtab-btn" role="tab" data-sub="c" aria-selected="false">Cクラス</button><button type="button" class="subtab-btn" role="tab" data-sub="open" aria-selected="false">オープン・重賞</button></div><div class="tab-panel" id="rank-class-a" role="tabpanel"
+>
+<p class="small" style="margin:0 2px 10px">Aクラスのレースだけを集計した勝利数です（クラス表記のあるレースのみ）。</p>
+<div class="grid2">
+<div class="card"><div class="card-head"><h3>馬の勝利数</h3><span>上位10頭</span></div>
+<ol class="rank"><li><a href="horse/h0852.html"><span class="rank-no"></span><span class="rank-name">トワイチロ</span><span class="rank-bar"><i style="width:100%"></i></span><span class="rank-val"><b>12勝</b><span>14出走・勝率85.7%</span></span></a></li><li><a href="horse/h0605.html"><span class="rank-no"></span><span class="rank-name">ジェイホースワン</span><span class="rank-bar"><i style="width:58%"></i></span><span class="rank-val"><b>7勝</b><span>44出走・勝率15.9%</span></span></a></li><li><a href="horse/h0535.html"><span class="rank-no"></span><span class="rank-name">シンエイアロイ</span><span class="rank-bar"><i style="width:50%"></i></span><span class="rank-val"><b>6勝</b><span>28出走・勝率21.4%</span></span></a></li><li><a href="horse/h0603.html"><span class="rank-no"></span><span class="rank-name">ジェイホース</span><span class="rank-bar"><i style="width:50%"></i></span><span class="rank-val"><b>6勝</b><span>37出走・勝率16.2%</span></span></a></li><li><a href="horse/h1291.html"><span class="rank-no"></span><span class="rank-name">ヤマノコーネル</span><span class="rank-bar"><i style="width:50%"></i></span><span class="rank-val"><b>6勝</b><span>41出走・勝率14.6%</span></span></a></li><li><a href="horse/h0008.html"><span class="rank-no"></span><span class="rank-name">アアモンドキーマン</span><span class="rank-bar"><i style="width:50%"></i></span><span class="rank-val"><b>6勝</b><span>56出走・勝率10.7%</span></span></a></li><li><a href="horse/h1071.html"><span class="rank-no"></span><span class="rank-name">ホクセイウンカイ</span><span class="rank-bar"><i style="width:50%"></i></span><span class="rank-val"><b>6勝</b><span>62出走・勝率9.7%</span></span></a></li><li><a href="horse/h0737.html"><span class="rank-no"></span><span class="rank-name">ダイヤカツヒメ</span><span class="rank-bar"><i style="width:42%"></i></span><span class="rank-val"><b>5勝</b><span>13出走・勝率38.5%</span></span></a></li><li><a href="horse/h0822.html"><span class="rank-no"></span><span class="rank-name">トウケイレーヴ</span><span class="rank-bar"><i style="width:42%"></i></span><span class="rank-val"><b>5勝</b><span>30出走・勝率16.7%</span></span></a></li><li><a href="horse/h0296.html"><span class="rank-no"></span><span class="rank-name">キョウエイリュウ</span><span class="rank-bar"><i style="width:42%"></i></span><span class="rank-val"><b>5勝</b><span>33出走・勝率15.2%</span></span></a></li></ol>
+<p class="rank-more"><a href="guide-records.html">馬の勝利数・勝率ランキングをもっと見る →</a></p></div>
+<div class="card"><div class="card-head"><h3>騎手の勝利数</h3><span>上位10人</span></div>
+<ol class="rank"><li><a href="jockey/j035.html"><span class="rank-no"></span><span class="rank-name">金田利騎手</span><span class="rank-bar"><i style="width:100%"></i></span><span class="rank-val"><b>26勝</b><span>163騎乗・勝率16.0%</span></span></a></li><li><a href="jockey/j025.html"><span class="rank-no"></span><span class="rank-name">渡来心騎手</span><span class="rank-bar"><i style="width:85%"></i></span><span class="rank-val"><b>22勝</b><span>140騎乗・勝率15.7%</span></span></a></li><li><a href="jockey/j036.html"><span class="rank-no"></span><span class="rank-name">鈴木恵騎手</span><span class="rank-bar"><i style="width:77%"></i></span><span class="rank-val"><b>20勝</b><span>147騎乗・勝率13.6%</span></span></a></li><li><a href="jockey/j021.html"><span class="rank-no"></span><span class="rank-name">島津新騎手</span><span class="rank-bar"><i style="width:58%"></i></span><span class="rank-val"><b>15勝</b><span>113騎乗・勝率13.3%</span></span></a></li><li><a href="jockey/j022.html"><span class="rank-no"></span><span class="rank-name">村上章騎手</span><span class="rank-bar"><i style="width:46%"></i></span><span class="rank-val"><b>12勝</b><span>82騎乗・勝率14.6%</span></span></a></li><li><a href="jockey/j029.html"><span class="rank-no"></span><span class="rank-name">菊池一騎手</span><span class="rank-bar"><i style="width:46%"></i></span><span class="rank-val"><b>12勝</b><span>90騎乗・勝率13.3%</span></span></a></li><li><a href="jockey/j034.html"><span class="rank-no"></span><span class="rank-name">赤塚健騎手</span><span class="rank-bar"><i style="width:38%"></i></span><span class="rank-val"><b>10勝</b><span>129騎乗・勝率7.8%</span></span></a></li><li><a href="jockey/j033.html"><span class="rank-no"></span><span class="rank-name">西謙一騎手</span><span class="rank-bar"><i style="width:35%"></i></span><span class="rank-val"><b>9勝</b><span>120騎乗・勝率7.5%</span></span></a></li><li><a href="jockey/j032.html"><span class="rank-no"></span><span class="rank-name">西将太騎手</span><span class="rank-bar"><i style="width:35%"></i></span><span class="rank-val"><b>9勝</b><span>125騎乗・勝率7.2%</span></span></a></li><li><a href="jockey/j030.html"><span class="rank-no"></span><span class="rank-name">藤本匠騎手</span><span class="rank-bar"><i style="width:27%"></i></span><span class="rank-val"><b>7勝</b><span>53騎乗・勝率13.2%</span></span></a></li></ol>
+<p class="rank-more"><a href="guide-records.html">騎手の勝利数・勝率ランキングをもっと見る →</a></p></div>
+</div></div><div class="tab-panel" id="rank-class-b" role="tabpanel"
+ hidden>
+<p class="small" style="margin:0 2px 10px">Bクラスのレースだけを集計した勝利数です（クラス表記のあるレースのみ）。</p>
+<div class="grid2">
+<div class="card"><div class="card-head"><h3>馬の勝利数</h3><span>上位10頭</span></div>
+<ol class="rank"><li><a href="horse/h0530.html"><span class="rank-no"></span><span class="rank-name">シルバーアロイ</span><span class="rank-bar"><i style="width:100%"></i></span><span class="rank-val"><b>13勝</b><span>53出走・勝率24.5%</span></span></a></li><li><a href="horse/h0337.html"><span class="rank-no"></span><span class="rank-name">クリスタルイプセ</span><span class="rank-bar"><i style="width:92%"></i></span><span class="rank-val"><b>12勝</b><span>40出走・勝率30.0%</span></span></a></li><li><a href="horse/h1311.html"><span class="rank-no"></span><span class="rank-name">ユーフォリア</span><span class="rank-bar"><i style="width:92%"></i></span><span class="rank-val"><b>12勝</b><span>40出走・勝率30.0%</span></span></a></li><li><a href="horse/h0397.html"><span class="rank-no"></span><span class="rank-name">コウシュハメジャー</span><span class="rank-bar"><i style="width:92%"></i></span><span class="rank-val"><b>12勝</b><span>60出走・勝率20.0%</span></span></a></li><li><a href="horse/h0435.html"><span class="rank-no"></span><span class="rank-name">コーワレックス</span><span class="rank-bar"><i style="width:92%"></i></span><span class="rank-val"><b>12勝</b><span>68出走・勝率17.6%</span></span></a></li><li><a href="horse/h0065.html"><span class="rank-no"></span><span class="rank-name">アソワールド</span><span class="rank-bar"><i style="width:85%"></i></span><span class="rank-val"><b>11勝</b><span>50出走・勝率22.0%</span></span></a></li><li><a href="horse/h0371.html"><span class="rank-no"></span><span class="rank-name">クロコトブキ</span><span class="rank-bar"><i style="width:85%"></i></span><span class="rank-val"><b>11勝</b><span>55出走・勝率20.0%</span></span></a></li><li><a href="horse/h0129.html"><span class="rank-no"></span><span class="rank-name">イワキブラボー</span><span class="rank-bar"><i style="width:85%"></i></span><span class="rank-val"><b>11勝</b><span>67出走・勝率16.4%</span></span></a></li><li><a href="horse/h0698.html"><span class="rank-no"></span><span class="rank-name">ゼン</span><span class="rank-bar"><i style="width:77%"></i></span><span class="rank-val"><b>10勝</b><span>36出走・勝率27.8%</span></span></a></li><li><a href="horse/h1208.html"><span class="rank-no"></span><span class="rank-name">マルホントーマス</span><span class="rank-bar"><i style="width:77%"></i></span><span class="rank-val"><b>10勝</b><span>44出走・勝率22.7%</span></span></a></li></ol>
+<p class="rank-more"><a href="guide-records.html">馬の勝利数・勝率ランキングをもっと見る →</a></p></div>
+<div class="card"><div class="card-head"><h3>騎手の勝利数</h3><span>上位10人</span></div>
+<ol class="rank"><li><a href="jockey/j036.html"><span class="rank-no"></span><span class="rank-name">鈴木恵騎手</span><span class="rank-bar"><i style="width:100%"></i></span><span class="rank-val"><b>185勝</b><span>1065騎乗・勝率17.4%</span></span></a></li><li><a href="jockey/j003.html"><span class="rank-no"></span><span class="rank-name">☆今井千騎手</span><span class="rank-bar"><i style="width:84%"></i></span><span class="rank-val"><b>156勝</b><span>1027騎乗・勝率15.2%</span></span></a></li><li><a href="jockey/j032.html"><span class="rank-no"></span><span class="rank-name">西将太騎手</span><span class="rank-bar"><i style="width:77%"></i></span><span class="rank-val"><b>142勝</b><span>1081騎乗・勝率13.1%</span></span></a></li><li><a href="jockey/j035.html"><span class="rank-no"></span><span class="rank-name">金田利騎手</span><span class="rank-bar"><i style="width:70%"></i></span><span class="rank-val"><b>130勝</b><span>1074騎乗・勝率12.1%</span></span></a></li><li><a href="jockey/j025.html"><span class="rank-no"></span><span class="rank-name">渡来心騎手</span><span class="rank-bar"><i style="width:65%"></i></span><span class="rank-val"><b>121勝</b><span>943騎乗・勝率12.8%</span></span></a></li><li><a href="jockey/j033.html"><span class="rank-no"></span><span class="rank-name">西謙一騎手</span><span class="rank-bar"><i style="width:61%"></i></span><span class="rank-val"><b>113勝</b><span>1004騎乗・勝率11.3%</span></span></a></li><li><a href="jockey/j021.html"><span class="rank-no"></span><span class="rank-name">島津新騎手</span><span class="rank-bar"><i style="width:59%"></i></span><span class="rank-val"><b>109勝</b><span>944騎乗・勝率11.5%</span></span></a></li><li><a href="jockey/j034.html"><span class="rank-no"></span><span class="rank-name">赤塚健騎手</span><span class="rank-bar"><i style="width:57%"></i></span><span class="rank-val"><b>105勝</b><span>1047騎乗・勝率10.0%</span></span></a></li><li><a href="jockey/j028.html"><span class="rank-no"></span><span class="rank-name">船山蔵騎手</span><span class="rank-bar"><i style="width:50%"></i></span><span class="rank-val"><b>92勝</b><span>1013騎乗・勝率9.1%</span></span></a></li><li><a href="jockey/j037.html"><span class="rank-no"></span><span class="rank-name">長澤幸騎手</span><span class="rank-bar"><i style="width:47%"></i></span><span class="rank-val"><b>87勝</b><span>1070騎乗・勝率8.1%</span></span></a></li></ol>
+<p class="rank-more"><a href="guide-records.html">騎手の勝利数・勝率ランキングをもっと見る →</a></p></div>
+</div></div><div class="tab-panel" id="rank-class-c" role="tabpanel"
+ hidden>
+<p class="small" style="margin:0 2px 10px">Cクラスのレースだけを集計した勝利数です（クラス表記のあるレースのみ）。</p>
+<div class="grid2">
+<div class="card"><div class="card-head"><h3>馬の勝利数</h3><span>上位10頭</span></div>
+<ol class="rank"><li><a href="horse/h0328.html"><span class="rank-no"></span><span class="rank-name">クニキヨタイショウ</span><span class="rank-bar"><i style="width:100%"></i></span><span class="rank-val"><b>8勝</b><span>41出走・勝率19.5%</span></span></a></li><li><a href="horse/h0553.html"><span class="rank-no"></span><span class="rank-name">ジェイエクスプレス</span><span class="rank-bar"><i style="width:88%"></i></span><span class="rank-val"><b>7勝</b><span>12出走・勝率58.3%</span></span></a></li><li><a href="horse/h0973.html"><span class="rank-no"></span><span class="rank-name">ビッグシラヌイ</span><span class="rank-bar"><i style="width:88%"></i></span><span class="rank-val"><b>7勝</b><span>13出走・勝率53.8%</span></span></a></li><li><a href="horse/h0604.html"><span class="rank-no"></span><span class="rank-name">ジェイホースサン</span><span class="rank-bar"><i style="width:88%"></i></span><span class="rank-val"><b>7勝</b><span>19出走・勝率36.8%</span></span></a></li><li><a href="horse/h0244.html"><span class="rank-no"></span><span class="rank-name">ガーネット</span><span class="rank-bar"><i style="width:88%"></i></span><span class="rank-val"><b>7勝</b><span>27出走・勝率25.9%</span></span></a></li><li><a href="horse/h0477.html"><span class="rank-no"></span><span class="rank-name">サカノヒメリュウ</span><span class="rank-bar"><i style="width:88%"></i></span><span class="rank-val"><b>7勝</b><span>27出走・勝率25.9%</span></span></a></li><li><a href="horse/h0356.html"><span class="rank-no"></span><span class="rank-name">クリスタルティアラ</span><span class="rank-bar"><i style="width:75%"></i></span><span class="rank-val"><b>6勝</b><span>19出走・勝率31.6%</span></span></a></li><li><a href="horse/h0064.html"><span class="rank-no"></span><span class="rank-name">アソマルゼン</span><span class="rank-bar"><i style="width:75%"></i></span><span class="rank-val"><b>6勝</b><span>21出走・勝率28.6%</span></span></a></li><li><a href="horse/h1094.html"><span class="rank-no"></span><span class="rank-name">ホクセイシーマ</span><span class="rank-bar"><i style="width:75%"></i></span><span class="rank-val"><b>6勝</b><span>22出走・勝率27.3%</span></span></a></li><li><a href="horse/h0269.html"><span class="rank-no"></span><span class="rank-name">キタノサカエヒカル</span><span class="rank-bar"><i style="width:75%"></i></span><span class="rank-val"><b>6勝</b><span>23出走・勝率26.1%</span></span></a></li></ol>
+<p class="rank-more"><a href="guide-records.html">馬の勝利数・勝率ランキングをもっと見る →</a></p></div>
+<div class="card"><div class="card-head"><h3>騎手の勝利数</h3><span>上位10人</span></div>
+<ol class="rank"><li><a href="jockey/j003.html"><span class="rank-no"></span><span class="rank-name">☆今井千騎手</span><span class="rank-bar"><i style="width:100%"></i></span><span class="rank-val"><b>105勝</b><span>799騎乗・勝率13.1%</span></span></a></li><li><a href="jockey/j036.html"><span class="rank-no"></span><span class="rank-name">鈴木恵騎手</span><span class="rank-bar"><i style="width:99%"></i></span><span class="rank-val"><b>104勝</b><span>595騎乗・勝率17.5%</span></span></a></li><li><a href="jockey/j032.html"><span class="rank-no"></span><span class="rank-name">西将太騎手</span><span class="rank-bar"><i style="width:82%"></i></span><span class="rank-val"><b>86勝</b><span>654騎乗・勝率13.1%</span></span></a></li><li><a href="jockey/j033.html"><span class="rank-no"></span><span class="rank-name">西謙一騎手</span><span class="rank-bar"><i style="width:82%"></i></span><span class="rank-val"><b>86勝</b><span>733騎乗・勝率11.7%</span></span></a></li><li><a href="jockey/j021.html"><span class="rank-no"></span><span class="rank-name">島津新騎手</span><span class="rank-bar"><i style="width:81%"></i></span><span class="rank-val"><b>85勝</b><span>687騎乗・勝率12.4%</span></span></a></li><li><a href="jockey/j035.html"><span class="rank-no"></span><span class="rank-name">金田利騎手</span><span class="rank-bar"><i style="width:74%"></i></span><span class="rank-val"><b>78勝</b><span>685騎乗・勝率11.4%</span></span></a></li><li><a href="jockey/j029.html"><span class="rank-no"></span><span class="rank-name">菊池一騎手</span><span class="rank-bar"><i style="width:70%"></i></span><span class="rank-val"><b>74勝</b><span>488騎乗・勝率15.2%</span></span></a></li><li><a href="jockey/j037.html"><span class="rank-no"></span><span class="rank-name">長澤幸騎手</span><span class="rank-bar"><i style="width:65%"></i></span><span class="rank-val"><b>68勝</b><span>623騎乗・勝率10.9%</span></span></a></li><li><a href="jockey/j034.html"><span class="rank-no"></span><span class="rank-name">赤塚健騎手</span><span class="rank-bar"><i style="width:63%"></i></span><span class="rank-val"><b>66勝</b><span>659騎乗・勝率10.0%</span></span></a></li><li><a href="jockey/j025.html"><span class="rank-no"></span><span class="rank-name">渡来心騎手</span><span class="rank-bar"><i style="width:50%"></i></span><span class="rank-val"><b>52勝</b><span>500騎乗・勝率10.4%</span></span></a></li></ol>
+<p class="rank-more"><a href="guide-records.html">騎手の勝利数・勝率ランキングをもっと見る →</a></p></div>
+</div></div><div class="tab-panel" id="rank-class-open" role="tabpanel"
+ hidden>
+<p class="small" style="margin:0 2px 10px">オープン・重賞のレースだけを集計した勝利数です（クラス表記のあるレースのみ）。</p>
+<div class="grid2">
+<div class="card"><div class="card-head"><h3>馬の勝利数</h3><span>上位10頭</span></div>
+<ol class="rank"><li><a href="horse/h1269.html"><span class="rank-no"></span><span class="rank-name">メムロボブサップ</span><span class="rank-bar"><i style="width:100%"></i></span><span class="rank-val"><b>22勝</b><span>23出走・勝率95.7%</span></span></a></li><li><a href="horse/h0783.html"><span class="rank-no"></span><span class="rank-name">ツガルノヒロイモノ</span><span class="rank-bar"><i style="width:59%"></i></span><span class="rank-val"><b>13勝</b><span>43出走・勝率30.2%</span></span></a></li><li><a href="horse/h0310.html"><span class="rank-no"></span><span class="rank-name">キングフェスタ</span><span class="rank-bar"><i style="width:55%"></i></span><span class="rank-val"><b>12勝</b><span>34出走・勝率35.3%</span></span></a></li><li><a href="horse/h0720.html"><span class="rank-no"></span><span class="rank-name">タカラキングダム</span><span class="rank-bar"><i style="width:50%"></i></span><span class="rank-val"><b>11勝</b><span>54出走・勝率20.4%</span></span></a></li><li><a href="horse/h0644.html"><span class="rank-no"></span><span class="rank-name">スターイチバン</span><span class="rank-bar"><i style="width:36%"></i></span><span class="rank-val"><b>8勝</b><span>18出走・勝率44.4%</span></span></a></li><li><a href="horse/h0493.html"><span class="rank-no"></span><span class="rank-name">サクラヒメ</span><span class="rank-bar"><i style="width:32%"></i></span><span class="rank-val"><b>7勝</b><span>15出走・勝率46.7%</span></span></a></li><li><a href="horse/h0286.html"><span class="rank-no"></span><span class="rank-name">キョウエイエース</span><span class="rank-bar"><i style="width:32%"></i></span><span class="rank-val"><b>7勝</b><span>27出走・勝率25.9%</span></span></a></li><li><a href="horse/h0193.html"><span class="rank-no"></span><span class="rank-name">オーシャンウイナー</span><span class="rank-bar"><i style="width:27%"></i></span><span class="rank-val"><b>6勝</b><span>47出走・勝率12.8%</span></span></a></li><li><a href="horse/h0223.html"><span class="rank-no"></span><span class="rank-name">カフカ</span><span class="rank-bar"><i style="width:23%"></i></span><span class="rank-val"><b>5勝</b><span>24出走・勝率20.8%</span></span></a></li><li><a href="horse/h0346.html"><span class="rank-no"></span><span class="rank-name">クリスタルコルド</span><span class="rank-bar"><i style="width:23%"></i></span><span class="rank-val"><b>5勝</b><span>43出走・勝率11.6%</span></span></a></li></ol>
+<p class="rank-more"><a href="guide-records.html">馬の勝利数・勝率ランキングをもっと見る →</a></p></div>
+<div class="card"><div class="card-head"><h3>騎手の勝利数</h3><span>上位10人</span></div>
+<ol class="rank"><li><a href="jockey/j039.html"><span class="rank-no"></span><span class="rank-name">阿部武騎手</span><span class="rank-bar"><i style="width:100%"></i></span><span class="rank-val"><b>31勝</b><span>86騎乗・勝率36.0%</span></span></a></li><li><a href="jockey/j036.html"><span class="rank-no"></span><span class="rank-name">鈴木恵騎手</span><span class="rank-bar"><i style="width:90%"></i></span><span class="rank-val"><b>28勝</b><span>158騎乗・勝率17.7%</span></span></a></li><li><a href="jockey/j029.html"><span class="rank-no"></span><span class="rank-name">菊池一騎手</span><span class="rank-bar"><i style="width:52%"></i></span><span class="rank-val"><b>16勝</b><span>112騎乗・勝率14.3%</span></span></a></li><li><a href="jockey/j025.html"><span class="rank-no"></span><span class="rank-name">渡来心騎手</span><span class="rank-bar"><i style="width:52%"></i></span><span class="rank-val"><b>16勝</b><span>138騎乗・勝率11.6%</span></span></a></li><li><a href="jockey/j033.html"><span class="rank-no"></span><span class="rank-name">西謙一騎手</span><span class="rank-bar"><i style="width:48%"></i></span><span class="rank-val"><b>15勝</b><span>137騎乗・勝率10.9%</span></span></a></li><li><a href="jockey/j035.html"><span class="rank-no"></span><span class="rank-name">金田利騎手</span><span class="rank-bar"><i style="width:48%"></i></span><span class="rank-val"><b>15勝</b><span>159騎乗・勝率9.4%</span></span></a></li><li><a href="jockey/j034.html"><span class="rank-no"></span><span class="rank-name">赤塚健騎手</span><span class="rank-bar"><i style="width:42%"></i></span><span class="rank-val"><b>13勝</b><span>132騎乗・勝率9.8%</span></span></a></li><li><a href="jockey/j032.html"><span class="rank-no"></span><span class="rank-name">西将太騎手</span><span class="rank-bar"><i style="width:29%"></i></span><span class="rank-val"><b>9勝</b><span>138騎乗・勝率6.5%</span></span></a></li><li><a href="jockey/j037.html"><span class="rank-no"></span><span class="rank-name">長澤幸騎手</span><span class="rank-bar"><i style="width:23%"></i></span><span class="rank-val"><b>7勝</b><span>107騎乗・勝率6.5%</span></span></a></li><li><a href="jockey/j021.html"><span class="rank-no"></span><span class="rank-name">島津新騎手</span><span class="rank-bar"><i style="width:23%"></i></span><span class="rank-val"><b>7勝</b><span>125騎乗・勝率5.6%</span></span></a></li></ol>
+<p class="rank-more"><a href="guide-records.html">騎手の勝利数・勝率ランキングをもっと見る →</a></p></div>
+</div></div></div>
+</section>
 <section id="win-rate">
 <div class="sec-head"><h2>勝率ランキング</h2><span class="rule"></span>
 <span class="note">馬は20出走以上・騎手は500騎乗以上</span></div>
@@ -168,19 +234,18 @@
 <p>勝利数・勝率・人気別の成績など、帯広競馬場の記録を数字でまとめます。</p>
 <span class="go">読む →</span></a>
 </div></section>
+<div class="note-line"><p><b>全レースの印と、結果・収支まで全部公開。</b>開催日ごとのデータシートと、レース後の結果・収支はnoteで公開しています（メンバーシップ月額500円）。</p><a href="https://note.com/super_cosmos482/membership?utm_source=banei200m-data&utm_medium=site&utm_campaign=top">noteで読む</a></div>
 <section id="official">
 <div class="sec-head"><h2>公式アカウント</h2><span class="rule"></span>
 <span class="note">帯広200mデータ室</span></div>
 <div class="social-grid">
-<a class="card social-card" href="https://note.com/super_cosmos482?utm_source=banei200m-data&utm_medium=site&utm_campaign=top-social" rel="noopener"><h3>note</h3>
-<p>無料記事と、開催日のデータシート・結果と収支の記録。</p></a>
 <a class="card social-card" href="https://www.instagram.com/obihiro200m_data/" rel="noopener"><h3>Instagram</h3>
 <p>ランキングや人気の偏りなど、データの小ネタを毎日投稿。</p></a>
 <a class="card social-card" href="https://x.com/banei200m_data" rel="noopener"><h3>X</h3>
 <p>開催日のお知らせとデータの要点を短文で。</p></a>
 </div></section>
-<script src="names.js?v=d1ca5b83"></script>
-<script src="suggest.js?v=d1ca5b83"></script>
+<script src="names.js?v=14c764e9"></script>
+<script src="suggest.js?v=14c764e9"></script>
 <script>
 BaneiSuggest.attach(document.getElementById('q'),{
   items:BANEI_NAMES.horses.concat(BANEI_NAMES.jockeys),
@@ -217,13 +282,65 @@ document.addEventListener('keydown',function(e){
   }
   paint();
 })();
+(function(){
+  const KEY='banei-recent',list=document.getElementById('recent-list'),
+        empty=document.getElementById('recent-empty'),
+        foot=document.getElementById('recent-foot');
+  function load(){try{return JSON.parse(localStorage.getItem(KEY))||[]}catch(e){return[]}}
+  function when(t){
+    if(!t)return '';
+    const d=new Date(t),now=new Date();
+    const same=d.toDateString()===now.toDateString();
+    return same?'今日':(d.getMonth()+1)+'/'+d.getDate();
+  }
+  function paint(){
+    const items=load().slice(0,10);list.innerHTML='';
+    empty.style.display=items.length?'none':'';
+    foot.hidden=!items.length;
+    items.forEach(f=>{
+      const li=document.createElement('li');
+      const a=document.createElement('a');a.href=f.u;
+      const tag=document.createElement('span');
+      tag.className='tag'+(f.k==='騎手'?' jockey':'');tag.textContent=f.k||'馬';
+      const name=document.createElement('span');
+      name.className='r-name';name.textContent=f.n;
+      const w=document.createElement('span');
+      w.className='r-when';w.textContent=when(f.t);
+      a.appendChild(tag);a.appendChild(name);a.appendChild(w);
+      li.appendChild(a);list.appendChild(li);
+    });
+  }
+  document.getElementById('recent-clear').addEventListener('click',()=>{
+    try{localStorage.removeItem(KEY)}catch(e){}
+    paint();
+  });
+  paint();
+})();
+(function(){
+  function wire(btnSel,panelPrefix,attr){
+    const btns=[...document.querySelectorAll(btnSel)];
+    btns.forEach((b,i)=>{
+      b.addEventListener('click',()=>select(b));
+      b.addEventListener('keydown',e=>{
+        if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;
+        e.preventDefault();
+        const next=btns[(i+(e.key==='ArrowRight'?1:-1)+btns.length)%btns.length];
+        next.focus();select(next);
+      });
+    });
+    function select(b){
+      btns.forEach(x=>x.setAttribute('aria-selected',x===b?'true':'false'));
+      btns.forEach(x=>{
+        const panel=document.getElementById(panelPrefix+x.dataset[attr]);
+        if(panel)panel.hidden=x!==b;
+      });
+    }
+  }
+  wire('.tab-btn','rank-panel-','tab');
+  wire('.subtab-btn','rank-class-','sub');
+})();
 </script>
-<div class="cta">
-<h2>全レースの印と、結果・収支まで全部公開</h2>
-<p>開催日ごとに全レースのデータシートを出し、レース後は結果と収支を公開します。発走前に出した印は書き換えません。</p>
-<a class="cta-btn" href="https://note.com/super_cosmos482/membership?utm_source=banei200m-data&utm_medium=site&utm_campaign=cta">noteで読む</a>
-<span class="price">メンバーシップ「全レースデータプラン」月額500円</span>
-</div>
+
 </main>
 <footer><div class="footer-in">
 <div class="footer-brand">帯広200mデータ室</div>
@@ -242,7 +359,7 @@ document.addEventListener('keydown',function(e){
 <a href="https://www.instagram.com/obihiro200m_data/" rel="noopener">Instagram</a>
 <a href="https://x.com/banei200m_data" rel="noopener">X</a>
 </nav>
-<p class="disclaimer">過去成績の集計ページです。予想の的中や利益を保証するものではありません。<br><span class="updated">最終更新：2026-12-28</span></p>
+<p class="disclaimer">過去成績の集計ページです。予想の的中や利益を保証するものではありません。<br><span class="updated">最終更新：2026-12-29</span></p>
 </div></footer>
-<script defer src="./share.js?v=d1ca5b83"></script>
+<script defer src="./share.js?v=14c764e9"></script>
 </body></html>

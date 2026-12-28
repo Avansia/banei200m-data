@@ -20,12 +20,12 @@
 <meta name="twitter:image" content="https://avansia.github.io/banei200m-data/ogp.png">
 <meta name="twitter:title" content="過去レース検索｜ばんえい競馬データ">
 <meta name="twitter:description" content="帯広ばんえい競馬の過去レースを日付・レース名・クラスで検索し、着順と払戻を表示。">
-<meta property="article:modified_time" content="2026-12-28">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "過去レース検索｜ばんえい競馬データ", "description": "帯広ばんえい競馬の過去レースを日付・レース名・クラスで検索し、着順と払戻を表示。", "url": "https://avansia.github.io/banei200m-data/races.html", "inLanguage": "ja", "dateModified": "2026-12-28"}</script>
+<meta property="article:modified_time" content="2026-12-29">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "過去レース検索｜ばんえい競馬データ", "description": "帯広ばんえい競馬の過去レースを日付・レース名・クラスで検索し、着順と払戻を表示。", "url": "https://avansia.github.io/banei200m-data/races.html", "inLanguage": "ja", "dateModified": "2026-12-29"}</script>
 <link rel="icon" type="image/svg+xml" href="./favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
-<link rel="stylesheet" href="./style.css?v=d1ca5b83"><style>
+<link rel="stylesheet" href="./style.css?v=14c764e9"><style>
 .ac-wrap{position:relative;min-width:0}
 .ac-list{position:absolute;left:0;top:calc(100% + 8px);z-index:60;
   width:max(100%,min(360px,calc(100vw - 24px)));max-width:calc(100vw - 16px);
@@ -66,39 +66,91 @@
 <a href="./tools.html">ツール</a>
 </span>
 </nav>
-<a class="nav-cta" href="https://note.com/super_cosmos482/membership?utm_source=banei200m-data&utm_medium=site&utm_campaign=header">noteメンバーシップ</a>
 </div></header>
 <main><div class="page-head"><h1>過去レース検索</h1>
-<p>年を選んで、日付・レース名・クラス・馬名・騎手名で検索できます。着順・人気・払戻を表示します。</p></div>
+<p>年・クラス・水分帯と、日付・レース名・馬名・騎手名で検索できます。着順・人気・払戻を表示し、馬名・騎手名から成績ページへ進めます。よく使う条件はプリセットで保存できます。</p></div>
 <div class="card tool-panel">
 <div class="form-row">
-<div class="field" style="flex:0 1 160px"><label for="year">年</label>
+<div class="field" style="flex:1 1 110px"><label for="year">年</label>
 <select id="year"><option value="2024">2024年</option><option value="2025">2025年</option><option value="2026" selected>2026年</option></select></div>
-<div class="field"><label for="kw">日付・レース名・クラス・馬名・騎手名</label>
-<input type="text" id="kw" placeholder="例：2026-12-21、ノエル、A1、馬名" autocomplete="off" enterkeyhint="search"></div>
+<div class="field" style="flex:1 1 130px"><label for="cls">クラス</label>
+<select id="cls">
+<option value="">すべて</option><option value="A">Aクラス</option>
+<option value="B">Bクラス</option><option value="C">Cクラス</option>
+<option value="オープン">オープン</option><option value="重賞">重賞</option>
+</select></div>
+<div class="field" style="flex:1 1 130px"><label for="moist">水分帯</label>
+<select id="moist">
+<option value="">すべて</option><option value="0">1.0以下</option>
+<option value="1">1.1〜1.9</option><option value="2">2.0〜2.9</option>
+<option value="3">3.0以上</option>
+</select></div>
+<div class="field" style="flex:2 1 220px"><label for="kw">日付・レース名・馬名・騎手名</label>
+<input type="text" id="kw" placeholder="例：2026-12-21、ノエル、馬名" autocomplete="off" enterkeyhint="search"></div>
 </div>
+<div class="preset-row" aria-label="条件プリセット">
+<span class="preset-label">プリセット</span>
+<button type="button" class="preset-btn" data-preset='{"cls":"重賞"}'>重賞レース</button>
+<button type="button" class="preset-btn" data-preset='{"cls":"A"}'>Aクラス</button>
+<button type="button" class="preset-btn" data-preset='{"cls":"B"}'>Bクラス</button>
+<button type="button" class="preset-btn" data-preset='{"cls":"C"}'>Cクラス</button>
+<button type="button" class="preset-btn" data-preset='{"moist":"3"}'>水分3.0以上</button>
+<button type="button" class="preset-btn" data-preset='{"moist":"0"}'>水分1.0以下</button>
+<button type="button" class="preset-btn" id="preset-clear">条件クリア</button>
+<button type="button" class="preset-btn save" id="preset-save">現在の条件を保存</button>
+</div>
+<div class="preset-row" id="preset-saved-row" aria-label="保存した条件" hidden>
+<span class="preset-label">保存済み</span><span id="preset-saved"></span>
+</div>
+<div class="note-line"><p><b>過去レースで確かめた先の、全レースの印はnoteで。</b>結果・収支まで全部公開しています（月額500円）。</p><a href="https://note.com/super_cosmos482/membership?utm_source=banei200m-data&utm_medium=site&utm_campaign=tool-races">noteで読む</a></div>
 <p class="small" id="count"></p>
 <div class="result" id="result"></div>
 </div>
 <script>
 let DATA=[];
 const kw=document.getElementById('kw'),out=document.getElementById('result'),
-      cnt=document.getElementById('count'),year=document.getElementById('year');
+      cnt=document.getElementById('count'),year=document.getElementById('year'),
+      clsSel=document.getElementById('cls'),moistSel=document.getElementById('moist');
+let suggestCtl=null;
 function esc(s){const d=document.createElement('div');d.textContent=s??'';return d.innerHTML}
 function badge(f){const c=f===1?'win':f<=3?'place':'';
   return '<span class="badge '+c+'">'+f+'着</span>'}
+function nameLink(name,kind){
+  const items=window.BANEI_NAMES?(kind==='j'?BANEI_NAMES.jockeys:BANEI_NAMES.horses):[];
+  const hit=items.find(x=>x.n===name);
+  return hit?'<a href="'+hit.u+'">'+esc(name)+'</a>':esc(name);
+}
+function moistOk(m){
+  if(moistSel.value===''||m==null)return moistSel.value==='';
+  const b=m<=1.0?0:m<=1.9?1:m<=2.9?2:3;
+  return b===Number(moistSel.value);
+}
+function clsOk(c){
+  if(!clsSel.value)return true;
+  if(clsSel.value.length===1)return (c||'').startsWith(clsSel.value);
+  return c===clsSel.value;
+}
+function syncUrl(){
+  const q=new URLSearchParams();
+  q.set('year',year.value);
+  if(kw.value.trim())q.set('kw',kw.value.trim());
+  if(clsSel.value)q.set('cls',clsSel.value);
+  if(moistSel.value!=='')q.set('moist',moistSel.value);
+  history.replaceState(null,'',location.pathname+'?'+q.toString());
+}
 function render(){
   const v=kw.value.trim();
   const norm=window.BaneiSuggest?BaneiSuggest.normalize:(x=>x);
   const nv=norm(v);
-  const hit=DATA.filter(r=>!v||r.d.includes(v)
+  const hit=DATA.filter(r=>clsOk(r.cls)&&moistOk(r.moist)
+    &&(!v||r.d.includes(v)
     ||norm(r.name).includes(nv)
     ||norm(r.cls).includes(nv)
-    ||r.e.some(e=>norm(e[2]).includes(nv)||norm(e[3]).includes(nv)));
+    ||r.e.some(e=>norm(e[2]).includes(nv)||norm(e[3]).includes(nv))));
   cnt.textContent=hit.length.toLocaleString()+'レース該当'+(hit.length>50?'（先頭50件を表示）':'');
   out.innerHTML=hit.slice(0,50).map(r=>{
     const rows=r.e.map(e=>'<tr><td>'+badge(e[0])+'</td><td class="num">'+e[1]+'番</td>'
-      +'<td>'+esc(e[2])+'</td><td>'+esc(e[3])+'</td>'
+      +'<td>'+nameLink(e[2],'h')+'</td><td>'+nameLink(e[3],'j')+'</td>'
       +'<td class="num">'+(e[4]??'-')+'kg</td>'
       +'<td class="num">'+(e[5]??'-')+'人気</td></tr>').join('');
     const pays=r.p.map(p=>esc(p[0])+' '+esc(p[1])+' <b>'+p[2].toLocaleString()+'円</b>').join(' ／ ');
@@ -110,7 +162,8 @@ function render(){
       +'<th class="num">積載</th><th class="num">人気</th></tr></thead>'
       +'<tbody>'+rows+'</tbody></table></div>'
       +(pays?'<p class="payouts">払戻：'+pays+'</p>':'')+'</div>';
-  }).join('')||'<p class="small">該当するレースがありません。</p>';
+  }).join('')||'<p class="small">該当するレースがありません。条件を変えてみてください。</p>';
+  syncUrl();
 }
 function load(){
   out.innerHTML='<p class="small">読み込み中…</p>';
@@ -120,13 +173,80 @@ function load(){
   s.onerror=()=>{out.innerHTML='<p class="small">データを読み込めませんでした。</p>'};
   document.body.appendChild(s);
 }
+function applyPreset(p){
+  const yearChanged=p.year&&p.year!==year.value;
+  if(p.year)year.value=p.year;
+  kw.value=p.kw||'';
+  clsSel.value=p.cls||'';
+  moistSel.value=(p.moist==null?'':String(p.moist));
+  if(suggestCtl)suggestCtl.close();
+  if(yearChanged)load();else render();
+}
+function presetName(p){
+  const parts=[p.year?p.year+'年':''];
+  if(p.cls)parts.push(p.cls.length===1?p.cls+'クラス':p.cls);
+  if(p.moist!==''&&p.moist!=null)
+    parts.push('水分'+['1.0以下','1.1〜1.9','2.0〜2.9','3.0以上'][Number(p.moist)]);
+  if(p.kw)parts.push(p.kw);
+  return parts.filter(Boolean).join('・')||'全レース';
+}
+const PRESET_KEY='banei-race-presets';
+function loadPresets(){try{return JSON.parse(localStorage.getItem(PRESET_KEY))||[]}catch(e){return[]}}
+function paintPresets(){
+  const list=loadPresets(),row=document.getElementById('preset-saved-row'),
+        box=document.getElementById('preset-saved');
+  row.hidden=!list.length;box.innerHTML='';
+  list.forEach((p,i)=>{
+    const wrap=document.createElement('span');wrap.className='preset-saved';
+    const b=document.createElement('button');b.type='button';
+    b.className='preset-btn';b.textContent=p.name;
+    b.addEventListener('click',()=>applyPreset(p));
+    const del=document.createElement('button');del.type='button';
+    del.className='preset-del';del.textContent='×';
+    del.setAttribute('aria-label',p.name+'を削除');
+    del.addEventListener('click',()=>{
+      const next=loadPresets();next.splice(i,1);
+      try{localStorage.setItem(PRESET_KEY,JSON.stringify(next))}catch(e){}
+      paintPresets();
+    });
+    wrap.appendChild(b);wrap.appendChild(del);box.appendChild(wrap);
+    box.appendChild(document.createTextNode(' '));
+  });
+}
+document.querySelectorAll('[data-preset]').forEach(b=>{
+  b.addEventListener('click',()=>{
+    const p=JSON.parse(b.dataset.preset);
+    applyPreset({year:year.value,kw:'',cls:p.cls||'',moist:p.moist??''});
+  });
+});
+document.getElementById('preset-clear').addEventListener('click',()=>
+  applyPreset({year:year.value,kw:'',cls:'',moist:''}));
+document.getElementById('preset-save').addEventListener('click',()=>{
+  const p={year:year.value,kw:kw.value.trim(),cls:clsSel.value,
+            moist:moistSel.value};
+  p.name=presetName(p);
+  let list=loadPresets().filter(x=>x.name!==p.name);
+  list.unshift(p);list=list.slice(0,12);
+  try{localStorage.setItem(PRESET_KEY,JSON.stringify(list))}catch(e){}
+  paintPresets();
+});
 kw.addEventListener('input',render);
+clsSel.addEventListener('change',render);
+moistSel.addEventListener('change',render);
 year.addEventListener('change',load);
+(function(){
+  const q=new URLSearchParams(location.search);
+  if(q.has('year'))year.value=q.get('year');
+  if(q.has('kw'))kw.value=q.get('kw');
+  if(q.has('cls'))clsSel.value=q.get('cls');
+  if(q.has('moist'))moistSel.value=q.get('moist');
+  paintPresets();
+})();
 </script>
-<script src="names.js?v=d1ca5b83"></script>
-<script src="suggest.js?v=d1ca5b83"></script>
+<script src="names.js?v=14c764e9"></script>
+<script src="suggest.js?v=14c764e9"></script>
 <script>
-BaneiSuggest.attach(kw,{
+suggestCtl=BaneiSuggest.attach(kw,{
   items:BANEI_NAMES.horses.concat(BANEI_NAMES.jockeys),
   onSelect:render,
   onClear:render
@@ -144,7 +264,7 @@ load();
 <a href="./schedule.html">出走表</a>
 <a href="./tools.html">ツール</a>
 <a href="./guide.html">ばんえい競馬の見方</a>
-
+<a href="https://note.com/super_cosmos482/membership?utm_source=banei200m-data&utm_medium=site&utm_campaign=footer">noteメンバーシップ</a>
 <a href="./about.html">このサイトについて</a>
 </nav>
 <nav class="footer-social" aria-label="公式アカウント">
@@ -152,7 +272,7 @@ load();
 <a href="https://www.instagram.com/obihiro200m_data/" rel="noopener">Instagram</a>
 <a href="https://x.com/banei200m_data" rel="noopener">X</a>
 </nav>
-<p class="disclaimer">過去成績の集計ページです。予想の的中や利益を保証するものではありません。<br><span class="updated">最終更新：2026-12-28</span></p>
+<p class="disclaimer">過去成績の集計ページです。予想の的中や利益を保証するものではありません。<br><span class="updated">最終更新：2026-12-29</span></p>
 </div></footer>
-<script defer src="./share.js?v=d1ca5b83"></script>
+<script defer src="./share.js?v=14c764e9"></script>
 </body></html>
